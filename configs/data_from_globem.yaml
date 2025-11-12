@@ -1,0 +1,15 @@
+train_sleep_csv: npy/interim/training_sleep.csv
+val_sleep_csv: npy/interim/validation_sleep.csv
+train_gt_csv: npy/interim/training_gt.csv
+val_gt_csv: npy/interim/validation_gt.csv
+
+feature_cols:
+  - sum_duration_asleep
+  - avg_duration_asleep
+  - avg_efficiency
+  - avg_duration_to_fall_asleep
+  - first_waketime
+  - first_bedtime
+
+window: 28
+min_days_in_window: 7

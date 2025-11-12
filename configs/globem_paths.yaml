@@ -1,0 +1,4 @@
+# Point BASE_DIR to the folder containing INS-W_1 .. INS-W_4 from GloBEM exports.
+BASE_DIR: /path/to/GloBEM/exports
+sleep_rel: FeatureData/sleep.csv
+dep_weekly_rel: SurveyData/dep_weekly.csv

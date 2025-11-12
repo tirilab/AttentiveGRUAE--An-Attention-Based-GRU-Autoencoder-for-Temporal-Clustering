@@ -1,33 +1,52 @@
-# AttentiveGRUAE-An-Attention-Based-GRU-Autoencoder-for-Temporal-Clustering
-We present AttentiveGRUAE, a novel attention-based gated recurrent unit (GRU) autoencoder designed for temporal clustering and prediction of outcome from longitudinal wearable data. 
+# AttentiveGRUAE (camera-ready, GloBEM-ready)
+TensorFlow/Keras implementation of the attention-augmented GRU AutoEncoder for interpretable temporal phenotyping + binary outcome, aligned with your uploaded scripts, plus TS‑TCC and classic baselines.
 
-
-# AttentiveGRUAE
-
-Implementation of an **Attention-augmented GRU AutoEncoder** for interpretable temporal phenotyping and outcome prediction on longitudinal wearable data.
-
-**What’s included**
-- **Data prep**: raw → daily features → fixed-length windows (14-day by default)
-- **Models**: full AttentiveGRUAE, ablations, baselines
-- **Training**: PyTorch Lightning, YAML configs
-- **Experiments**: ablations, baseline comparison, clustering & subtype analysis
-- **Clustering**: GMM, Silhouette/DBI, optional t-SNE/UMAP
-- **Interpretability**: temporal attention profile utilities
-- **Config versioning**: configs/version.yaml
+### Key pieces
+- **Data from GloBEM**: `scripts/prepare_globem.py`
+- **Windows**: `attentivegruae/data/window_builder.py`
+- **Model (TF/Keras)**: `attentivegruae/models/attentive_gruae_tf.py`
+- **Train**: `scripts/train_tf.py`
+- **Ablations**: `scripts/run_ablation_tf.py`
+- **Clustering**: `scripts/cluster_and_analyze_tf.py`
+- **TS‑TCC**: `attentivegruae/models/tstcc_tf.py`, `scripts/pretrain_tstcc_tf.py`
+- **Baselines**: `attentivegruae/models/baselines_tf.py`, `scripts/run_baselines_tf.py`
 
 ## Quickstart
+```bash
 python -m venv .venv && source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install -e ".[dev]"
+pip install -r requirements.txt
+pip install -e .
+```
 
-# Train the full model
-python -m attentivegruae.scripts.train --config configs/experiments/full.yaml
+### Build inputs/ground truth from GloBEM
+1) Edit paths in `configs/globem_paths.yaml`.
+2) Run:
+```bash
+python scripts/prepare_globem.py --config configs/globem_paths.yaml
+```
 
-# Run ablations and baseline models
-python -m attentivegruae.scripts.run_ablation --config configs/experiments/ablation.yaml
-python -m attentivegruae.scripts.run_baseline --config configs/experiments/baseline.yaml
+### Train the AttentiveGRUAE
+```bash
+python scripts/train_tf.py --data-config configs/data_from_globem.yaml
+```
 
-# Cluster embeddings from a checkpoint (or run after demo)
-python -m attentivegruae.scripts.cluster_and_analyze --config configs/experiments/cluster.yaml
+### Ablations (no-attention, AE-only, sequential)
+```bash
+python scripts/run_ablation_tf.py --data-config configs/data_from_globem.yaml
+```
 
+### Cluster latent embeddings
+```bash
+python scripts/cluster_and_analyze_tf.py --emb npy/artifacts/embeddings_train.npy
+```
 
+### TS‑TCC (pretrain + linear eval)
+```bash
+python scripts/pretrain_tstcc_tf.py --data-config configs/data_from_globem.yaml --epochs 20
+```
+
+### Baselines (PCA+GMM, KMeans, TS‑KMeans, LogReg, RF, LSTM)
+```bash
+python scripts/run_baselines_tf.py --data-config configs/data_from_globem.yaml
+```
