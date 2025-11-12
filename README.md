@@ -1,6 +1,6 @@
 # AttentiveGRUAE: Interpretable Temporal Phenotyping on Wearables
 Implementation of an attention-based GRU Autoencoder (AttentiveGRUAE) for interpretable temporal phenotyping and binary outcome prediction on longitudinal wearable data.
-This repo builds inputs and ground truth directly from GloBEM INS-W exports [1], trains the model, runs ablations and clustering, and provides baseline comparisons (including TS-TCC [2]).
+This repository builds inputs and ground truth from GloBEM INS-W exports [1], trains the model, runs clustering, subtype analysis, and ablations, and provides baseline comparisons (including TS-TCC [2]).
 
 ### At a glance
 1. **Data Labels from GloBEM**: (INS-W_1..INS-W_4): weekly depression (dep) → binary ground truth. `scripts/prepare_globem.py`
@@ -11,7 +11,7 @@ This repo builds inputs and ground truth directly from GloBEM INS-W exports [1],
 6. **Clustering**: GMM with BIC model selection, Silhouette/DBI, t-SNE visualization. `scripts/cluster_and_analyze_tf.py`
 7. **Baselines**: PCA+GMM, KMeans, TS-KMeans (DTW). `attentivegruae/models/baselines_tf.py`, `scripts/run_baselines_tf.py`
 8. **Contrastive**: TS-TCC adapted for sleep data only + linear probe evaluation.`attentivegruae/models/tstcc_tf.py`, `scripts/pretrain_tstcc_tf.py`
-9. **Cluster Subtype An
+9. **Cluster Subtype Analysis**: Cluster characterstic differences using statistical tests. `scripts/subtype_analysis_tf.py`
 
 
 ## Installation
