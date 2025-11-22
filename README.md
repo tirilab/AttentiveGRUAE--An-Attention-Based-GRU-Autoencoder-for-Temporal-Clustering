@@ -1,4 +1,4 @@
-# AttentiveGRUAE: Interpretable Temporal Phenotyping on Wearables
+# AttentiveGRUAE: Interpretable Temporal Clustering on Wearables
 Implementation of an attention-based GRU Autoencoder (AttentiveGRUAE) for interpretable temporal phenotyping and binary outcome prediction on longitudinal wearable data.
 This repository builds inputs and ground truth from GloBEM INS-W exports [1], trains the model, runs clustering, subtype analysis, and ablations, and provides baseline comparisons (including TS-TCC [2]).
 
